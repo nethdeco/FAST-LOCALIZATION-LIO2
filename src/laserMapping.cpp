@@ -803,6 +803,26 @@ void load_file(ros::Publisher& global_map_pub)
 
 }
 
+void load_single_file(ros::Publisher& global_map_pub)
+{
+    pcl::PointCloud<pcl::PointXYZINormal>::Ptr cloud(new pcl::PointCloud<pcl::PointXYZINormal>);
+    string all_points_dir(string(string(ROOT_DIR) + "PCD/") + "GlobalMap.pcd");
+
+    if (pcl::io::loadPCDFile<PointType>(all_points_dir, *temp) == -1)
+    {
+        PCL_ERROR("Read file fail!\n");
+    }
+
+    sensor_msgs::PointCloud2 laserCloudMap;
+    pcl::toROSMsg(*cloud, laserCloudMap);
+    laserCloudMap.header.stamp = ros::Time::now();
+    laserCloudMap.header.frame_id = "camera_init";
+    global_map_pub.publish(laserCloudMap);
+
+}
+
+
+
 void global_localization()
 {
     ros::Rate rate(20);
@@ -1040,7 +1060,7 @@ int main(int argc, char** argv)
     ROS_INFO("Press any key to load map");
     getchar();
     // load pcd and build map sc
-    load_file(pubGlobalMap);
+    load_single_file(pubGlobalMap);
     // build global ikdtree
     ikdtree_global.set_downsample_param(filter_size_map_min);
     ikdtree_global.Build(global_map->points);
