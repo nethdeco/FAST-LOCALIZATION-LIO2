@@ -808,7 +808,7 @@ void load_single_file(ros::Publisher& global_map_pub)
     pcl::PointCloud<pcl::PointXYZINormal>::Ptr cloud(new pcl::PointCloud<pcl::PointXYZINormal>);
     string all_points_dir(string(string(ROOT_DIR) + "PCD/") + "GlobalMap.pcd");
 
-    if (pcl::io::loadPCDFile<PointType>(all_points_dir, *temp) == -1)
+    if (pcl::io::loadPCDFile<PointType>(all_points_dir, *cloud) == -1)
     {
         PCL_ERROR("Read file fail!\n");
     }
