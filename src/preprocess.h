@@ -58,9 +58,6 @@ namespace rslidar_ros
   struct EIGEN_ALIGN16 Point
   {
     PCL_ADD_POINT4D;
-    uint8_t intensity;
-    uint16_t ring = 0;
-    double timestamp = 0;
     EIGEN_MAKE_ALIGNED_OPERATOR_NEW
   };
 
@@ -71,7 +68,7 @@ namespace rslidar_ros
   };
 } // namespace rslidar_ros
 POINT_CLOUD_REGISTER_POINT_STRUCT(rslidar_ros::Point,
-                                  (float, x, x)(float, y, y)(float, z, z)(uint8_t, intensity, intensity)(uint16_t, ring, ring)(double, timestamp, timestamp))
+                                  (float, x, x)(float, y, y)(float, z, z))
 
 
 namespace ouster_ros {
